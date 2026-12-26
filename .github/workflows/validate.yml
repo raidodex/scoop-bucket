@@ -1,0 +1,47 @@
+name: Validate Scoop Bucket
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout bucket
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate manifests against official Scoop schema & verify release hashes
+        run: |
+          python -m pip install --quiet jsonschema
+          python - <<'EOF'
+          import hashlib, json, pathlib, urllib.request, jsonschema
+
+          with urllib.request.urlopen('https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json', timeout=30) as r:
+              schema = json.loads(r.read().decode('utf-8'))
+
+          for p in sorted(pathlib.Path('bucket').glob('*.json')):
+              data = json.loads(p.read_text(encoding='utf-8'))
+              jsonschema.validate(instance=data, schema=schema)
+              arch = data['architecture']['64bit']
+              h = hashlib.sha256()
+              with urllib.request.urlopen(arch['url'], timeout=60) as resp:
+                  while True:
+                      chunk = resp.read(65536)
+                      if not chunk:
+                          break
+                      h.update(chunk)
+              actual = h.hexdigest().lower()
+              expected = arch['hash'].lower()
+              if actual != expected:
+                  raise SystemExit(f"{p.name} hash mismatch: expected {expected}, got {actual}")
+              print(f"OK {p.name}: v{data['version']} sha256={actual}")
+          EOF

@@ -1,0 +1,30 @@
+{
+    "version": "1.2.1",
+    "description": "Lightweight dual-engine WebView2, mpv, and docked-Edge Windows streaming shell pinned to iGPU.",
+    "homepage": "https://getstreamlite.vercel.app",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/raidodex/StreamLite/releases/download/v1.2.1/StreamLite-v1.2.1-win-x64.zip",
+            "hash": "7b712c58b6587572b2547f84ca4b53c3f38d55a9941df695f37dced47ff56991"
+        }
+    },
+    "bin": "StreamLite.exe",
+    "shortcuts": [
+        [
+            "StreamLite.exe",
+            "StreamLite"
+        ]
+    ],
+    "notes": "Settings and WebView2 profile data are stored in %LOCALAPPDATA%\\StreamLite. Optional mpv handoff: winget install shinchiro.mpv yt-dlp.yt-dlp",
+    "checkver": {
+        "github": "https://github.com/raidodex/StreamLite"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/raidodex/StreamLite/releases/download/v$version/StreamLite-v$version-win-x64.zip"
+            }
+        }
+    }
+}
