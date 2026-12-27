@@ -22,7 +22,7 @@ scoop install raidodex/streamlite
 | Manifest | Version | Description | Links |
 |---|---|---|---|
 | `omendeck` | `1.4.2` | Zero-WinRing0 battery life optimizer and thermal control center for HP OMEN and Victus laptops. | [Website](https://omendeck.vercel.app) · [GitHub](https://github.com/raidodex/OmenDeck) · [Release](https://github.com/raidodex/OmenDeck/releases/tag/v1.4.2) |
-| `streamlite` | `1.2.1` | Lightweight dual-engine WebView2, mpv, and docked-Edge Windows streaming shell pinned to iGPU. | [Website](https://getstreamlite.vercel.app) · [GitHub](https://github.com/raidodex/StreamLite) · [Release](https://github.com/raidodex/StreamLite/releases/tag/v1.2.1) |
+| `streamlite` | `1.2.2` | Lightweight dual-engine WebView2, mpv, and docked-Edge Windows streaming shell pinned to iGPU. | [Website](https://getstreamlite.vercel.app) · [GitHub](https://github.com/raidodex/StreamLite) · [Release](https://github.com/raidodex/StreamLite/releases/tag/v1.2.2) |
 
 ## Verification & Notes
 
